@@ -186,3 +186,48 @@ the exact thin-file segment definition before training.
 
 **Next:** Stage 4 — SHAP explainability (global + local), compared against the Stage 2 WOE/IV
 findings.
+
+**Stage 4 — SHAP explainability (same session):**
+- Built `src/shap_explain.py` around Model 2a (the fused XGBoost model) — `shap.TreeExplainer`
+  on the raw booster. Hit two dtype snags getting there, both fixed:
+  1. shap's internal `xgboost.DMatrix(X, **dmatrix_props)` call doesn't pass
+     `enable_categorical=True` by default, so it rejected the pandas `category` dtype columns the
+     booster was trained on. Fixed by setting `explainer.model._xgb_dmatrix_props =
+     {"enable_categorical": True}` right after building the explainer.
+  2. Local (single-applicant) explanations initially built the one-row input via
+     `series.to_frame().T`, which collapses all columns to `object` dtype and breaks XGBoost's
+     categorical split lookup. Fixed by requiring `explain_applicant_plain_language()` to take a
+     proper one-row **DataFrame slice** (e.g. `df.loc[[id]]`) instead of a `Series`, preserving
+     per-column dtypes — this is also the right shape for the Stage 9 Streamlit app to reuse
+     directly.
+  3. `explain_applicant_plain_language()` in `src/shap_explain.py` is written to be imported
+     as-is by the Stage 9 Streamlit app (returns top-N drivers with a plain-language phrase per
+     feature, not just raw SHAP numbers) — built now so Stage 9 doesn't have to duplicate this.
+- **Global SHAP** (`outputs/plots/shap_global_summary.png`, `..._importance_bar.png`,
+  `outputs/tables/shap_feature_importance.csv`, 5,000-row sample of the test split):
+  `EXT_SOURCE_MEAN` dominates (mean |SHAP| 0.43, ~4x the next feature) — high external score
+  pushes predicted bad-probability down, matching its WOE direction. Alternative-data features
+  place strongly in the model's actual usage: `POS_CNT_INSTALMENT_FUTURE_MEAN` (#4),
+  `INSTAL_LATE_RATIO` (#7), `PREV_CREDIT_TO_APPLICATION_RATIO_MEAN` (#12), `INSTAL_COUNT` (#13) —
+  4 of the top 13 features by SHAP are alternative-data, more prominent here than their
+  standalone IV ranks suggested (see comparison below).
+- **Local explanations** (`outputs/plots/shap_local_examples.png`): four representative
+  applicants — thin-file low/high risk, full-bureau low/high risk. The thin-file high-risk
+  example's #2 driver is `PREV_REFUSED_RATIO` (an alternative-data feature, prior loan refusal
+  rate) — a concrete illustration of alternative data carrying real weight specifically for a
+  customer with no bureau file to fall back on, which is the project's central thesis playing out
+  in one individual case.
+- **SHAP vs. WOE/IV comparison** (asked for explicitly by the brief): Spearman rank correlation
+  across all 203 features = **0.61** — moderate agreement, not identity, for a specific and
+  explainable reason: WOE/IV is univariate (each feature scored in isolation), while SHAP
+  reflects how the *trained model actually uses* correlated/redundant features together. Concrete
+  case: `EXT_SOURCE_1/2/3` rank #2-4 individually by IV, but rank much lower (#11, #18, #19) by
+  SHAP, because `EXT_SOURCE_MEAN` (their composite) absorbs most of the model's attention — a
+  correlation-substitution effect IV can't see since it never looks at two features jointly.
+  Conversely, several alternative-data features (`POS_CNT_INSTALMENT_FUTURE_MEAN`, `INSTAL_COUNT`,
+  `POS_MONTHS_COUNT`) rank much higher in SHAP than IV, meaning the tree model found genuine
+  interaction/nonlinear value in them that univariate binning missed — this directly reinforces
+  the Stage 3 finding that alternative data's value shows up in combination, not isolation.
+
+**Next:** Stage 5 — deciling and bad-rate analysis (score-based decile table, rank-ordering
+check, policy recommendation).
