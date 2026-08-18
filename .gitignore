@@ -28,3 +28,6 @@ Thumbs.db
 
 # Kaggle credentials, just in case
 kaggle.json
+
+# Raw downloaded archive (already unzipped into data/raw/)
+*.zip
