@@ -258,3 +258,43 @@ check, policy recommendation).
 
 **Next:** Stage 6 — drift monitoring (PSI, train vs. OOT proxy split using SK_ID_CURR ordering,
 feature-level drift, not just score drift).
+
+**Stage 6 — drift monitoring (same session):**
+- Built `src/drift_monitoring.py` on Model 2a (the fused champion candidate), using the **full**
+  307,507-row population (not just the model-eval test split) sorted by `SK_ID_CURR` — first 80%
+  = "reference/build" cohort, last 20% = "OOT" cohort. Added `psi_categorical()` to
+  `src/metrics.py` for categorical/discrete features (the existing `psi()` is quantile-bin only,
+  numeric).
+- **Real SK_ID_CURR-proxy OOT split showed essentially zero drift**: score PSI = 0.0001
+  ("stable"), 0 of the top 30 SHAP-ranked features crossed even the moderate (0.10) threshold,
+  bad rate barely moved (8.11% reference vs 7.94% OOT). This is an **honest null result, not a
+  bug** — `SK_ID_CURR` isn't a genuine time variable (flagged as a limitation back in Stage 1),
+  so this split behaves close to a random split. Reporting it as-is rather than dressing it up.
+- **Because the real proxy showed nothing, added a simulated stress scenario** to actually
+  demonstrate the PSI framework catching drift and to give a concrete basis for the "what would a
+  risk team do operationally" discussion the brief asks for. `simulate_stress_scenario()` in
+  `src/drift_monitoring.py` applies an illustrative downturn shock to the OOT cohort: incomes
+  compressed ~12%, a 15% job-loss-shock subset with employment tenure collapsed, `EXT_SOURCE_*`
+  scores shifted down 0.08 (credit-condition tightening), card utilization +25%, installment
+  lateness +30%. Magnitudes are illustrative, not calibrated to a real macro event — stated
+  explicitly in the technical write-up.
+- **Stress scenario results**: score PSI jumped to **0.105 ("moderate shift — monitor")**, and
+  feature-level PSI showed something the aggregate score PSI alone would have hidden: individual
+  `EXT_SOURCE_*` features crossed into **"significant shift — investigate/retrain"** territory
+  (`EXT_SOURCE_2` PSI=0.624, `EXT_SOURCE_MEAN` PSI=0.371, `EXT_SOURCE_3` PSI=0.255) while the
+  blended score PSI only registered "moderate." **This is the concrete argument for why the brief
+  asks for feature-level drift, not just score drift** — a model can average out localized,
+  severe drift in its most important individual inputs into a deceptively mild aggregate score
+  shift. Tables: `outputs/tables/feature_drift_psi.csv` (real proxy) and
+  `feature_drift_psi_stressed.csv` (simulated). Plots: `outputs/plots/drift_psi_summary.png`,
+  `drift_psi_stressed_scenario.png`.
+- **Operational response** (for Stage 8's memo): score PSI 0.10-0.25 -> increase monitoring
+  cadence and pull a manual sample for review, no automatic action; score PSI >=0.25 OR any
+  single top-driver feature (`EXT_SOURCE_*`, `BUREAU_DEBT_TO_CREDIT_RATIO_MEAN`) >=0.25 ->
+  trigger a formal model review / retrain evaluation regardless of the aggregate score PSI,
+  precisely because of the masking effect observed above; bad-rate drift on its own (concept
+  drift) should trigger review even if PSI is stable, since a model can stay well-calibrated to
+  population shape while its risk relationship with the target shifts.
+
+**Next:** Stage 7 — champion-challenger / A/B simulation (baseline vs. alternative-data model,
+swap-set analysis, approval/bad-rate business impact).

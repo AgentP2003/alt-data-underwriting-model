@@ -66,6 +66,18 @@ def psi_bucket_table(expected: np.ndarray, actual: np.ndarray, buckets: int = 10
     return tbl
 
 
+def psi_categorical(expected: pd.Series, actual: pd.Series) -> float:
+    """PSI for a categorical/discrete feature, aligned on the union of categories seen in either."""
+    expected = expected.astype("object").fillna("Missing")
+    actual = actual.astype("object").fillna("Missing")
+
+    categories = sorted(set(expected.unique()) | set(actual.unique()), key=str)
+    expected_pct = expected.value_counts(normalize=True).reindex(categories).fillna(0).clip(lower=1e-4)
+    actual_pct = actual.value_counts(normalize=True).reindex(categories).fillna(0).clip(lower=1e-4)
+
+    return float(((actual_pct - expected_pct) * np.log(actual_pct / expected_pct)).sum())
+
+
 def strength_label_psi(value: float) -> str:
     if value < 0.10:
         return "stable"
