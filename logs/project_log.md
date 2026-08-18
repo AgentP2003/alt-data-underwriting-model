@@ -231,3 +231,30 @@ findings.
 
 **Next:** Stage 5 — deciling and bad-rate analysis (score-based decile table, rank-ordering
 check, policy recommendation).
+
+**Stage 5 — deciling & bad-rate analysis (same session):**
+- Built `src/decile_analysis.py` on Model 2a's test-split scores (the fused model — carried
+  forward as the champion candidate for deciling/drift/champion-challenger, since it had the best
+  standalone Gini; Stage 7 will still weigh the fusion-vs-ensemble explainability trade-off
+  explicitly before any final recommendation).
+- Convention: decile 1 = safest 10% (lowest predicted bad-probability), decile 10 = riskiest —
+  chosen to match how a risk team actually talks about it ("approve the top deciles"), even
+  though the raw model output is a bad-probability where higher = riskier.
+- **Rank-ordering is perfectly monotonic** (`outputs/plots/decile_bad_rate.png`) — bad rate rises
+  cleanly from 0.9% (decile 1) to 30.6% (decile 10) against an 8.1% portfolio average, zero
+  violations. `outputs/tables/decile_table.csv` has the full breakdown (bad rate, bad-rate index
+  vs. portfolio average, cumulative bad capture from the riskiest end).
+- **Policy recommendation** (data-driven cut, not the brief's illustrative "3/3/2" — deviated
+  deliberately and explained why): bands set by bad-rate index vs. portfolio average
+  (<=0.5x -> auto-approve, >=2.5x -> auto-decline, else manual-review), landing on:
+  - **Auto-approve**: deciles 1-5 (50% of applicants), bad rate 2.3% (0.28x portfolio avg)
+  - **Manual-review**: deciles 6-9 (40% of applicants), bad rate 9.7% (1.2x portfolio avg)
+  - **Auto-decline**: decile 10 (10% of applicants), bad rate 30.6% (3.8x portfolio avg),
+    capturing 37.9% of all bad loans in just that one decile
+  - `outputs/tables/policy_band_summary.csv` has the rolled-up numbers.
+- Cumulative gains chart (`outputs/plots/cumulative_gains.png`) sits well above the random
+  baseline across the whole curve — 80% of all bad loans are captured within the riskiest 40% of
+  the book.
+
+**Next:** Stage 6 — drift monitoring (PSI, train vs. OOT proxy split using SK_ID_CURR ordering,
+feature-level drift, not just score drift).
