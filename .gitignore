@@ -1,0 +1,30 @@
+# Data (Kaggle competition data — do not redistribute; large files)
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Model artifacts (can be large; track via README pointers instead)
+models/*.pkl
+models/*.joblib
+models/*.txt
+models/*.json
+!models/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+*.egg-info/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Kaggle credentials, just in case
+kaggle.json
