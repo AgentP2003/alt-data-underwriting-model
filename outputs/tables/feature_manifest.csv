@@ -1,0 +1,200 @@
+feature,source_table,bucket
+POS_CNT_INSTALMENT_FUTURE_MEAN,POS_CASH_balance.csv,alternative
+POS_COMPLETED_RATIO,POS_CASH_balance.csv,alternative
+POS_DPD_MONTH_RATIO,POS_CASH_balance.csv,alternative
+POS_MONTHS_COUNT,POS_CASH_balance.csv,alternative
+POS_PREV_LOAN_NUNIQUE,POS_CASH_balance.csv,alternative
+POS_SK_DPD_MAX,POS_CASH_balance.csv,alternative
+POS_SK_DPD_MEAN,POS_CASH_balance.csv,alternative
+CC_AMT_BALANCE_MEAN,credit_card_balance.csv,alternative
+CC_ATM_DRAWING_SHARE_MEAN,credit_card_balance.csv,alternative
+CC_CNT_DRAWINGS_ATM_MEAN,credit_card_balance.csv,alternative
+CC_DPD_MONTH_RATIO,credit_card_balance.csv,alternative
+CC_MIN_PAYMENT_SHORTFALL_RATIO,credit_card_balance.csv,alternative
+CC_MONTHS_COUNT,credit_card_balance.csv,alternative
+CC_PREV_LOAN_NUNIQUE,credit_card_balance.csv,alternative
+CC_SK_DPD_MAX,credit_card_balance.csv,alternative
+CC_UTILIZATION_MAX,credit_card_balance.csv,alternative
+CC_UTILIZATION_MEAN,credit_card_balance.csv,alternative
+INSTAL_AMT_INSTALMENT_MEAN,installments_payments.csv,alternative
+INSTAL_AMT_PAYMENT_MEAN,installments_payments.csv,alternative
+INSTAL_COUNT,installments_payments.csv,alternative
+INSTAL_DAYS_ENTRY_PAYMENT_MAX,installments_payments.csv,alternative
+INSTAL_DAYS_LATE_MAX,installments_payments.csv,alternative
+INSTAL_DAYS_LATE_MEAN,installments_payments.csv,alternative
+INSTAL_LATE_RATIO,installments_payments.csv,alternative
+INSTAL_PAYMENT_RATIO_MEAN,installments_payments.csv,alternative
+INSTAL_PREV_LOAN_NUNIQUE,installments_payments.csv,alternative
+INSTAL_UNDERPAID_RATIO,installments_payments.csv,alternative
+PREV_AMT_ANNUITY_MEAN,previous_application.csv,alternative
+PREV_AMT_APPLICATION_MEAN,previous_application.csv,alternative
+PREV_AMT_CREDIT_MEAN,previous_application.csv,alternative
+PREV_APPROVED_RATIO,previous_application.csv,alternative
+PREV_APP_COUNT,previous_application.csv,alternative
+PREV_CNT_PAYMENT_MEAN,previous_application.csv,alternative
+PREV_CREDIT_TO_APPLICATION_RATIO_MEAN,previous_application.csv,alternative
+PREV_DAYS_DECISION_MAX,previous_application.csv,alternative
+PREV_DAYS_DECISION_MIN,previous_application.csv,alternative
+PREV_INSURED_RATIO,previous_application.csv,alternative
+PREV_RATE_DOWN_PAYMENT_MEAN,previous_application.csv,alternative
+PREV_REFUSED_COUNT,previous_application.csv,alternative
+PREV_REFUSED_RATIO,previous_application.csv,alternative
+BUREAU_ACTIVE_COUNT,bureau.csv/bureau_balance.csv,bureau
+BUREAU_ACTIVE_RATIO,bureau.csv/bureau_balance.csv,bureau
+BUREAU_AMT_CREDIT_DEBT_TOTAL,bureau.csv/bureau_balance.csv,bureau
+BUREAU_AMT_CREDIT_DEBT_TO_SUM_RATIO,bureau.csv/bureau_balance.csv,bureau
+BUREAU_AMT_CREDIT_LIMIT_TOTAL,bureau.csv/bureau_balance.csv,bureau
+BUREAU_AMT_CREDIT_SUM_MEAN,bureau.csv/bureau_balance.csv,bureau
+BUREAU_AMT_CREDIT_SUM_TOTAL,bureau.csv/bureau_balance.csv,bureau
+BUREAU_BB_DPD_MONTH_RATIO_MEAN,bureau.csv/bureau_balance.csv,bureau
+BUREAU_BB_MAX_DPD_STATUS,bureau.csv/bureau_balance.csv,bureau
+BUREAU_BB_MONTHS_COUNT_SUM,bureau.csv/bureau_balance.csv,bureau
+BUREAU_CREDIT_TYPE_NUNIQUE,bureau.csv/bureau_balance.csv,bureau
+BUREAU_DAYS_CREDIT_MAX,bureau.csv/bureau_balance.csv,bureau
+BUREAU_DAYS_CREDIT_MIN,bureau.csv/bureau_balance.csv,bureau
+BUREAU_DAYS_CREDIT_UPDATE_MAX,bureau.csv/bureau_balance.csv,bureau
+BUREAU_DEBT_TO_CREDIT_RATIO_MEAN,bureau.csv/bureau_balance.csv,bureau
+BUREAU_LOAN_COUNT,bureau.csv/bureau_balance.csv,bureau
+BUREAU_MAX_AMT_OVERDUE_EVER,bureau.csv/bureau_balance.csv,bureau
+BUREAU_MAX_DAYS_OVERDUE,bureau.csv/bureau_balance.csv,bureau
+BUREAU_OVERDUE_NOW_COUNT,bureau.csv/bureau_balance.csv,bureau
+BUREAU_OVERDUE_NOW_RATIO,bureau.csv/bureau_balance.csv,bureau
+BUREAU_PROLONG_COUNT,bureau.csv/bureau_balance.csv,bureau
+BUREAU_SUM_AMT_OVERDUE_NOW,bureau.csv/bureau_balance.csv,bureau
+AGE_YEARS,application_train.csv (raw + engineered),core
+AMT_ANNUITY,application_train.csv (raw + engineered),core
+AMT_CREDIT,application_train.csv (raw + engineered),core
+AMT_GOODS_PRICE,application_train.csv (raw + engineered),core
+AMT_INCOME_TOTAL,application_train.csv (raw + engineered),core
+AMT_REQ_CREDIT_BUREAU_DAY,application_train.csv (raw + engineered),core
+AMT_REQ_CREDIT_BUREAU_HOUR,application_train.csv (raw + engineered),core
+AMT_REQ_CREDIT_BUREAU_MON,application_train.csv (raw + engineered),core
+AMT_REQ_CREDIT_BUREAU_QRT,application_train.csv (raw + engineered),core
+AMT_REQ_CREDIT_BUREAU_WEEK,application_train.csv (raw + engineered),core
+AMT_REQ_CREDIT_BUREAU_YEAR,application_train.csv (raw + engineered),core
+ANNUITY_TO_CREDIT_RATIO,application_train.csv (raw + engineered),core
+APARTMENTS_AVG,application_train.csv (raw + engineered),core
+APARTMENTS_MEDI,application_train.csv (raw + engineered),core
+APARTMENTS_MODE,application_train.csv (raw + engineered),core
+BASEMENTAREA_AVG,application_train.csv (raw + engineered),core
+BASEMENTAREA_MEDI,application_train.csv (raw + engineered),core
+BASEMENTAREA_MODE,application_train.csv (raw + engineered),core
+CHILDREN_RATIO,application_train.csv (raw + engineered),core
+CNT_CHILDREN,application_train.csv (raw + engineered),core
+CNT_FAM_MEMBERS,application_train.csv (raw + engineered),core
+CODE_GENDER,application_train.csv (raw + engineered),core
+COMMONAREA_AVG,application_train.csv (raw + engineered),core
+COMMONAREA_MEDI,application_train.csv (raw + engineered),core
+COMMONAREA_MODE,application_train.csv (raw + engineered),core
+CREDIT_TO_GOODS_RATIO,application_train.csv (raw + engineered),core
+CREDIT_TO_INCOME_PER_MEMBER_RATIO,application_train.csv (raw + engineered),core
+DAYS_BIRTH,application_train.csv (raw + engineered),core
+DAYS_EMPLOYED,application_train.csv (raw + engineered),core
+DAYS_EMPLOYED_ANOM,application_train.csv (raw + engineered),core
+DAYS_ID_PUBLISH,application_train.csv (raw + engineered),core
+DAYS_LAST_PHONE_CHANGE,application_train.csv (raw + engineered),core
+DAYS_REGISTRATION,application_train.csv (raw + engineered),core
+DEF_30_CNT_SOCIAL_CIRCLE,application_train.csv (raw + engineered),core
+DEF_60_CNT_SOCIAL_CIRCLE,application_train.csv (raw + engineered),core
+DOCUMENT_COUNT,application_train.csv (raw + engineered),core
+ELEVATORS_AVG,application_train.csv (raw + engineered),core
+ELEVATORS_MEDI,application_train.csv (raw + engineered),core
+ELEVATORS_MODE,application_train.csv (raw + engineered),core
+EMERGENCYSTATE_MODE,application_train.csv (raw + engineered),core
+EMPLOYED_TO_AGE_RATIO,application_train.csv (raw + engineered),core
+EMPLOYED_YEARS,application_train.csv (raw + engineered),core
+ENTRANCES_AVG,application_train.csv (raw + engineered),core
+ENTRANCES_MEDI,application_train.csv (raw + engineered),core
+ENTRANCES_MODE,application_train.csv (raw + engineered),core
+EXT_SOURCE_1,application_train.csv (raw + engineered),core
+EXT_SOURCE_2,application_train.csv (raw + engineered),core
+EXT_SOURCE_3,application_train.csv (raw + engineered),core
+EXT_SOURCE_MEAN,application_train.csv (raw + engineered),core
+EXT_SOURCE_MISSING_COUNT,application_train.csv (raw + engineered),core
+EXT_SOURCE_STD,application_train.csv (raw + engineered),core
+FLAG_CONT_MOBILE,application_train.csv (raw + engineered),core
+FLAG_DOCUMENT_10,application_train.csv (raw + engineered),core
+FLAG_DOCUMENT_11,application_train.csv (raw + engineered),core
+FLAG_DOCUMENT_12,application_train.csv (raw + engineered),core
+FLAG_DOCUMENT_13,application_train.csv (raw + engineered),core
+FLAG_DOCUMENT_14,application_train.csv (raw + engineered),core
+FLAG_DOCUMENT_15,application_train.csv (raw + engineered),core
+FLAG_DOCUMENT_16,application_train.csv (raw + engineered),core
+FLAG_DOCUMENT_17,application_train.csv (raw + engineered),core
+FLAG_DOCUMENT_18,application_train.csv (raw + engineered),core
+FLAG_DOCUMENT_19,application_train.csv (raw + engineered),core
+FLAG_DOCUMENT_2,application_train.csv (raw + engineered),core
+FLAG_DOCUMENT_20,application_train.csv (raw + engineered),core
+FLAG_DOCUMENT_21,application_train.csv (raw + engineered),core
+FLAG_DOCUMENT_3,application_train.csv (raw + engineered),core
+FLAG_DOCUMENT_4,application_train.csv (raw + engineered),core
+FLAG_DOCUMENT_5,application_train.csv (raw + engineered),core
+FLAG_DOCUMENT_6,application_train.csv (raw + engineered),core
+FLAG_DOCUMENT_7,application_train.csv (raw + engineered),core
+FLAG_DOCUMENT_8,application_train.csv (raw + engineered),core
+FLAG_DOCUMENT_9,application_train.csv (raw + engineered),core
+FLAG_EMAIL,application_train.csv (raw + engineered),core
+FLAG_EMP_PHONE,application_train.csv (raw + engineered),core
+FLAG_MOBIL,application_train.csv (raw + engineered),core
+FLAG_OWN_CAR,application_train.csv (raw + engineered),core
+FLAG_OWN_REALTY,application_train.csv (raw + engineered),core
+FLAG_PHONE,application_train.csv (raw + engineered),core
+FLAG_WORK_PHONE,application_train.csv (raw + engineered),core
+FLOORSMAX_AVG,application_train.csv (raw + engineered),core
+FLOORSMAX_MEDI,application_train.csv (raw + engineered),core
+FLOORSMAX_MODE,application_train.csv (raw + engineered),core
+FLOORSMIN_AVG,application_train.csv (raw + engineered),core
+FLOORSMIN_MEDI,application_train.csv (raw + engineered),core
+FLOORSMIN_MODE,application_train.csv (raw + engineered),core
+FONDKAPREMONT_MODE,application_train.csv (raw + engineered),core
+HOUR_APPR_PROCESS_START,application_train.csv (raw + engineered),core
+HOUSETYPE_MODE,application_train.csv (raw + engineered),core
+INCOME_PER_FAMILY_MEMBER,application_train.csv (raw + engineered),core
+INCOME_TO_ANNUITY_RATIO,application_train.csv (raw + engineered),core
+INCOME_TO_CREDIT_RATIO,application_train.csv (raw + engineered),core
+LANDAREA_AVG,application_train.csv (raw + engineered),core
+LANDAREA_MEDI,application_train.csv (raw + engineered),core
+LANDAREA_MODE,application_train.csv (raw + engineered),core
+LIVE_CITY_NOT_WORK_CITY,application_train.csv (raw + engineered),core
+LIVE_REGION_NOT_WORK_REGION,application_train.csv (raw + engineered),core
+LIVINGAPARTMENTS_AVG,application_train.csv (raw + engineered),core
+LIVINGAPARTMENTS_MEDI,application_train.csv (raw + engineered),core
+LIVINGAPARTMENTS_MODE,application_train.csv (raw + engineered),core
+LIVINGAREA_AVG,application_train.csv (raw + engineered),core
+LIVINGAREA_MEDI,application_train.csv (raw + engineered),core
+LIVINGAREA_MODE,application_train.csv (raw + engineered),core
+NAME_CONTRACT_TYPE,application_train.csv (raw + engineered),core
+NAME_EDUCATION_TYPE,application_train.csv (raw + engineered),core
+NAME_FAMILY_STATUS,application_train.csv (raw + engineered),core
+NAME_HOUSING_TYPE,application_train.csv (raw + engineered),core
+NAME_INCOME_TYPE,application_train.csv (raw + engineered),core
+NAME_TYPE_SUITE,application_train.csv (raw + engineered),core
+NONLIVINGAPARTMENTS_AVG,application_train.csv (raw + engineered),core
+NONLIVINGAPARTMENTS_MEDI,application_train.csv (raw + engineered),core
+NONLIVINGAPARTMENTS_MODE,application_train.csv (raw + engineered),core
+NONLIVINGAREA_AVG,application_train.csv (raw + engineered),core
+NONLIVINGAREA_MEDI,application_train.csv (raw + engineered),core
+NONLIVINGAREA_MODE,application_train.csv (raw + engineered),core
+OBS_30_CNT_SOCIAL_CIRCLE,application_train.csv (raw + engineered),core
+OBS_60_CNT_SOCIAL_CIRCLE,application_train.csv (raw + engineered),core
+OCCUPATION_TYPE,application_train.csv (raw + engineered),core
+ORGANIZATION_TYPE,application_train.csv (raw + engineered),core
+OWN_CAR_AGE,application_train.csv (raw + engineered),core
+REGION_MISMATCH_COUNT,application_train.csv (raw + engineered),core
+REGION_POPULATION_RELATIVE,application_train.csv (raw + engineered),core
+REGION_RATING_CLIENT,application_train.csv (raw + engineered),core
+REGION_RATING_CLIENT_W_CITY,application_train.csv (raw + engineered),core
+REG_CITY_NOT_LIVE_CITY,application_train.csv (raw + engineered),core
+REG_CITY_NOT_WORK_CITY,application_train.csv (raw + engineered),core
+REG_REGION_NOT_LIVE_REGION,application_train.csv (raw + engineered),core
+REG_REGION_NOT_WORK_REGION,application_train.csv (raw + engineered),core
+TARGET,application_train.csv (raw + engineered),core
+TOTALAREA_MODE,application_train.csv (raw + engineered),core
+WALLSMATERIAL_MODE,application_train.csv (raw + engineered),core
+WEEKDAY_APPR_PROCESS_START,application_train.csv (raw + engineered),core
+YEARS_BEGINEXPLUATATION_AVG,application_train.csv (raw + engineered),core
+YEARS_BEGINEXPLUATATION_MEDI,application_train.csv (raw + engineered),core
+YEARS_BEGINEXPLUATATION_MODE,application_train.csv (raw + engineered),core
+YEARS_BUILD_AVG,application_train.csv (raw + engineered),core
+YEARS_BUILD_MEDI,application_train.csv (raw + engineered),core
+YEARS_BUILD_MODE,application_train.csv (raw + engineered),core

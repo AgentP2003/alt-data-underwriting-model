@@ -1,0 +1,204 @@
+feature,iv,n_missing,pct_missing,strength,bucket,source_table
+EXT_SOURCE_MEAN,0.6080507889091593,172,0.000559336860624311,suspicious (check leakage),core,application_train.csv (raw + engineered)
+EXT_SOURCE_3,0.3292973622786832,60965,0.19825564946489024,strong,core,application_train.csv (raw + engineered)
+EXT_SOURCE_2,0.30635756727278773,660,0.0021462926047211934,strong,core,application_train.csv (raw + engineered)
+EXT_SOURCE_1,0.1507731106072107,173376,0.5638115555093055,medium,core,application_train.csv (raw + engineered)
+BUREAU_DEBT_TO_CREDIT_RATIO_MEAN,0.13850675636426404,52634,0.17116358326802317,medium,bureau,bureau.csv/bureau_balance.csv
+DAYS_EMPLOYED,0.11113733010521447,55374,0.1800739495361081,medium,core,application_train.csv (raw + engineered)
+EMPLOYED_YEARS,0.1111361567118259,55374,0.1800739495361081,medium,core,application_train.csv (raw + engineered)
+BUREAU_AMT_CREDIT_DEBT_TO_SUM_RATIO,0.10203692933036636,45103,0.14667308386475755,medium,bureau,bureau.csv/bureau_balance.csv
+ANNUITY_TO_CREDIT_RATIO,0.0934502206534714,12,3.9023501904021696e-05,weak,core,application_train.csv (raw + engineered)
+AMT_GOODS_PRICE,0.09189768946379732,278,0.0009040444607765027,weak,core,application_train.csv (raw + engineered)
+EMPLOYED_TO_AGE_RATIO,0.09031513483760363,55374,0.1800739495361081,weak,core,application_train.csv (raw + engineered)
+BUREAU_ACTIVE_RATIO,0.09023805665451105,44020,0.1431512128179196,weak,bureau,bureau.csv/bureau_balance.csv
+AGE_YEARS,0.08414861154821286,0,0.0,weak,core,application_train.csv (raw + engineered)
+DAYS_BIRTH,0.08414468783902454,0,0.0,weak,core,application_train.csv (raw + engineered)
+OCCUPATION_TYPE,0.0828354858631311,96389,0.3134530270855623,weak,core,application_train.csv (raw + engineered)
+BUREAU_DAYS_CREDIT_MAX,0.08117866323638429,44020,0.1431512128179196,weak,bureau,bureau.csv/bureau_balance.csv
+BUREAU_DAYS_CREDIT_MIN,0.07617647386704056,44020,0.1431512128179196,weak,bureau,bureau.csv/bureau_balance.csv
+CREDIT_TO_GOODS_RATIO,0.07568654598798034,278,0.0009040444607765027,weak,core,application_train.csv (raw + engineered)
+ORGANIZATION_TYPE,0.07310481401512708,0,0.0,weak,core,application_train.csv (raw + engineered)
+PREV_CREDIT_TO_APPLICATION_RATIO_MEAN,0.07021531810721753,17469,0.056808462896779585,weak,alternative,previous_application.csv
+PREV_REFUSED_RATIO,0.06904967950046133,16454,0.05350772502739775,weak,alternative,previous_application.csv
+CC_UTILIZATION_MEAN,0.06413111769684084,221471,0.7202144991821324,weak,alternative,credit_card_balance.csv
+PREV_APPROVED_RATIO,0.06273451506680595,16454,0.05350772502739775,weak,alternative,previous_application.csv
+INSTAL_LATE_RATIO,0.061786602915319316,15868,0.05160207735108469,weak,alternative,installments_payments.csv
+NAME_INCOME_TYPE,0.058440763355521105,0,0.0,weak,core,application_train.csv (raw + engineered)
+INSTAL_UNDERPAID_RATIO,0.05264971084114414,15868,0.05160207735108469,weak,alternative,installments_payments.csv
+INSTAL_PAYMENT_RATIO_MEAN,0.051759420086071393,15879,0.05163784889449671,weak,alternative,installments_payments.csv
+REGION_RATING_CLIENT_W_CITY,0.05119066759758284,0,0.0,weak,core,application_train.csv (raw + engineered)
+CC_CNT_DRAWINGS_ATM_MEAN,0.05084290348227638,246367,0.8011752577990094,weak,alternative,credit_card_balance.csv
+NAME_EDUCATION_TYPE,0.05073753223794976,0,0.0,weak,core,application_train.csv (raw + engineered)
+BUREAU_ACTIVE_COUNT,0.05039404058589919,44020,0.1431512128179196,weak,bureau,bureau.csv/bureau_balance.csv
+REGION_RATING_CLIENT,0.04830453688460028,0,0.0,weak,core,application_train.csv (raw + engineered)
+PREV_REFUSED_COUNT,0.04802121475886763,16454,0.05350772502739775,weak,alternative,previous_application.csv
+BUREAU_AMT_CREDIT_DEBT_TOTAL,0.047293533095897185,44020,0.1431512128179196,weak,bureau,bureau.csv/bureau_balance.csv
+BUREAU_DAYS_CREDIT_UPDATE_MAX,0.04683449859521714,44020,0.1431512128179196,weak,bureau,bureau.csv/bureau_balance.csv
+DAYS_LAST_PHONE_CHANGE,0.04668640202530169,1,3.251958492001808e-06,weak,core,application_train.csv (raw + engineered)
+BUREAU_AMT_CREDIT_LIMIT_TOTAL,0.04538530208745509,44020,0.1431512128179196,weak,bureau,bureau.csv/bureau_balance.csv
+AMT_CREDIT,0.04506134940007959,0,0.0,weak,core,application_train.csv (raw + engineered)
+CC_UTILIZATION_MAX,0.0444792621458561,221471,0.7202144991821324,weak,alternative,credit_card_balance.csv
+CC_AMT_BALANCE_MEAN,0.0432447967145334,220602,0.7173885472525828,weak,alternative,credit_card_balance.csv
+PREV_DAYS_DECISION_MIN,0.04283966729723655,16454,0.05350772502739775,weak,alternative,previous_application.csv
+CODE_GENDER,0.03859916097533346,0,0.0,weak,core,application_train.csv (raw + engineered)
+FLOORSMAX_AVG,0.03847734629312595,153019,0.4976114364876247,weak,core,application_train.csv (raw + engineered)
+DAYS_ID_PUBLISH,0.0384389157174571,0,0.0,weak,core,application_train.csv (raw + engineered)
+FLOORSMAX_MEDI,0.03838664482096701,153019,0.4976114364876247,weak,core,application_train.csv (raw + engineered)
+INSTAL_DAYS_LATE_MAX,0.03818648874913005,15876,0.05162809301902071,weak,alternative,installments_payments.csv
+FLOORSMAX_MODE,0.038108815399457485,153019,0.4976114364876247,weak,core,application_train.csv (raw + engineered)
+TOTALAREA_MODE,0.036228933336686996,148430,0.4826881989678284,weak,core,application_train.csv (raw + engineered)
+EXT_SOURCE_STD,0.03593094919372873,36909,0.12002653598129473,weak,core,application_train.csv (raw + engineered)
+REGION_POPULATION_RELATIVE,0.0350716441189753,0,0.0,weak,core,application_train.csv (raw + engineered)
+LIVINGAREA_AVG,0.03356873946223905,154349,0.5019365412819871,weak,core,application_train.csv (raw + engineered)
+LIVINGAREA_MEDI,0.03323943422613902,154349,0.5019365412819871,weak,core,application_train.csv (raw + engineered)
+DAYS_EMPLOYED_ANOM,0.03290214926892403,0,0.0,weak,core,application_train.csv (raw + engineered)
+FLAG_EMP_PHONE,0.032893517248806105,0,0.0,weak,core,application_train.csv (raw + engineered)
+ELEVATORS_AVG,0.03286478205281077,163890,0.5329634772541764,weak,core,application_train.csv (raw + engineered)
+LIVINGAREA_MODE,0.032581074250366854,154349,0.5019365412819871,weak,core,application_train.csv (raw + engineered)
+APARTMENTS_AVG,0.032343073797004906,156060,0.5075006422618021,weak,core,application_train.csv (raw + engineered)
+REG_CITY_NOT_WORK_CITY,0.03220987651335329,0,0.0,weak,core,application_train.csv (raw + engineered)
+APARTMENTS_MEDI,0.03198286927448807,156060,0.5075006422618021,weak,core,application_train.csv (raw + engineered)
+APARTMENTS_MODE,0.03163270512936611,156060,0.5075006422618021,weak,core,application_train.csv (raw + engineered)
+ELEVATORS_MEDI,0.030874380271724854,163890,0.5329634772541764,weak,core,application_train.csv (raw + engineered)
+ELEVATORS_MODE,0.029954120102557696,163890,0.5329634772541764,weak,core,application_train.csv (raw + engineered)
+REGION_MISMATCH_COUNT,0.029738795888909014,0,0.0,weak,core,application_train.csv (raw + engineered)
+INSTAL_AMT_PAYMENT_MEAN,0.02961422164390522,15876,0.05162809301902071,weak,alternative,installments_payments.csv
+POS_MONTHS_COUNT,0.02939064927052184,18067,0.05875313407499667,weak,alternative,POS_CASH_balance.csv
+YEARS_BEGINEXPLUATATION_MEDI,0.02924658374057611,150006,0.4878132855512232,weak,core,application_train.csv (raw + engineered)
+YEARS_BEGINEXPLUATATION_AVG,0.02908878102671932,150006,0.4878132855512232,weak,core,application_train.csv (raw + engineered)
+YEARS_BEGINEXPLUATATION_MODE,0.0290221614825492,150006,0.4878132855512232,weak,core,application_train.csv (raw + engineered)
+FLAG_DOCUMENT_3,0.028563141287693307,0,0.0,weak,core,application_train.csv (raw + engineered)
+ENTRANCES_AVG,0.027796685603130356,154827,0.5034909774411639,weak,core,application_train.csv (raw + engineered)
+INSTAL_DAYS_LATE_MEAN,0.027708375336936812,15876,0.05162809301902071,weak,alternative,installments_payments.csv
+ENTRANCES_MEDI,0.027584120408075438,154827,0.5034909774411639,weak,core,application_train.csv (raw + engineered)
+WALLSMATERIAL_MODE,0.027327781176839525,156340,0.5084111906395626,weak,core,application_train.csv (raw + engineered)
+DAYS_REGISTRATION,0.026861428483193776,0,0.0,weak,core,application_train.csv (raw + engineered)
+AMT_ANNUITY,0.02660412689688678,12,3.9023501904021696e-05,weak,core,application_train.csv (raw + engineered)
+ENTRANCES_MODE,0.026593461373400965,154827,0.5034909774411639,weak,core,application_train.csv (raw + engineered)
+POS_PREV_LOAN_NUNIQUE,0.026323607304742955,18067,0.05875313407499667,weak,alternative,POS_CASH_balance.csv
+BUREAU_OVERDUE_NOW_COUNT,0.025137855028072864,44020,0.1431512128179196,weak,bureau,bureau.csv/bureau_balance.csv
+EMERGENCYSTATE_MODE,0.024046881612700112,145754,0.4739859580432315,weak,core,application_train.csv (raw + engineered)
+PREV_CNT_PAYMENT_MEAN,0.02376858854441717,16869,0.0548572878015785,weak,alternative,previous_application.csv
+BUREAU_AMT_CREDIT_SUM_MEAN,0.023341773513424625,44021,0.14315446477641158,weak,bureau,bureau.csv/bureau_balance.csv
+OWN_CAR_AGE,0.022913001071085275,202927,0.6599101809064509,weak,core,application_train.csv (raw + engineered)
+NONLIVINGAREA_AVG,0.02281941671646534,169680,0.5517923169228668,weak,core,application_train.csv (raw + engineered)
+DOCUMENT_COUNT,0.02272380326077959,0,0.0,weak,core,application_train.csv (raw + engineered)
+NONLIVINGAREA_MEDI,0.022717344220554075,169680,0.5517923169228668,weak,core,application_train.csv (raw + engineered)
+HOUSETYPE_MODE,0.022496818631944263,154296,0.501764187481911,weak,core,application_train.csv (raw + engineered)
+NONLIVINGAREA_MODE,0.022409087379808793,169680,0.5517923169228668,weak,core,application_train.csv (raw + engineered)
+REG_CITY_NOT_LIVE_CITY,0.02231004070146019,0,0.0,weak,core,application_train.csv (raw + engineered)
+BASEMENTAREA_AVG,0.02229092556716875,179942,0.5851639149677893,weak,core,application_train.csv (raw + engineered)
+INSTAL_AMT_INSTALMENT_MEAN,0.02225149765281594,15868,0.05160207735108469,weak,alternative,installments_payments.csv
+BASEMENTAREA_MEDI,0.022157706772030186,179942,0.5851639149677893,weak,core,application_train.csv (raw + engineered)
+CC_ATM_DRAWING_SHARE_MEAN,0.02198089501891972,247871,0.8060662033709802,weak,alternative,credit_card_balance.csv
+PREV_AMT_ANNUITY_MEAN,0.02171378107247344,16871,0.0548637917185625,weak,alternative,previous_application.csv
+NAME_FAMILY_STATUS,0.021704889576999623,0,0.0,weak,core,application_train.csv (raw + engineered)
+BASEMENTAREA_MODE,0.021496689868901034,179942,0.5851639149677893,weak,core,application_train.csv (raw + engineered)
+INSTAL_PREV_LOAN_NUNIQUE,0.021049349542137333,15868,0.05160207735108469,weak,alternative,installments_payments.csv
+FLOORSMIN_MEDI,0.02063567242669004,208640,0.6784886197712572,weak,core,application_train.csv (raw + engineered)
+BUREAU_MAX_AMT_OVERDUE_EVER,0.020260411201772344,123625,0.4020233685737235,weak,bureau,bureau.csv/bureau_balance.csv
+FLOORSMIN_AVG,0.020070285018077158,208640,0.6784886197712572,weak,core,application_train.csv (raw + engineered)
+FLOORSMIN_MODE,0.0198477601503451,208640,0.6784886197712572,not predictive,core,application_train.csv (raw + engineered)
+CC_MONTHS_COUNT,0.0191234896470376,220602,0.7173885472525828,not predictive,alternative,credit_card_balance.csv
+BUREAU_AMT_CREDIT_SUM_TOTAL,0.01898832862709688,44020,0.1431512128179196,not predictive,bureau,bureau.csv/bureau_balance.csv
+PREV_RATE_DOWN_PAYMENT_MEAN,0.01885325360421269,33906,0.1102609046298133,not predictive,alternative,previous_application.csv
+POS_DPD_MONTH_RATIO,0.01854115089386382,18067,0.05875313407499667,not predictive,alternative,POS_CASH_balance.csv
+AMT_REQ_CREDIT_BUREAU_YEAR,0.018034489890810017,41519,0.13501806462942306,not predictive,core,application_train.csv (raw + engineered)
+AMT_REQ_CREDIT_BUREAU_QRT,0.017850652683308724,41519,0.13501806462942306,not predictive,core,application_train.csv (raw + engineered)
+YEARS_BUILD_MODE,0.01765765920624841,204486,0.6649799841954818,not predictive,core,application_train.csv (raw + engineered)
+YEARS_BUILD_MEDI,0.017616938977000264,204486,0.6649799841954818,not predictive,core,application_train.csv (raw + engineered)
+YEARS_BUILD_AVG,0.017552142988840676,204486,0.6649799841954818,not predictive,core,application_train.csv (raw + engineered)
+CC_MIN_PAYMENT_SHORTFALL_RATIO,0.017329479593312772,220602,0.7173885472525828,not predictive,alternative,credit_card_balance.csv
+INSTAL_DAYS_ENTRY_PAYMENT_MAX,0.01721002615893938,15876,0.05162809301902071,not predictive,alternative,installments_payments.csv
+LIVINGAPARTMENTS_AVG,0.017181283104475177,210197,0.683551919143304,not predictive,core,application_train.csv (raw + engineered)
+LIVINGAPARTMENTS_MEDI,0.017168800243728286,210197,0.683551919143304,not predictive,core,application_train.csv (raw + engineered)
+LANDAREA_MEDI,0.01707527732446637,182588,0.5937685971376261,not predictive,core,application_train.csv (raw + engineered)
+LANDAREA_AVG,0.017075011426620393,182588,0.5937685971376261,not predictive,core,application_train.csv (raw + engineered)
+LANDAREA_MODE,0.017040266704854513,182588,0.5937685971376261,not predictive,core,application_train.csv (raw + engineered)
+POS_CNT_INSTALMENT_FUTURE_MEAN,0.016863871187305278,18091,0.05883118107880471,not predictive,alternative,POS_CASH_balance.csv
+PREV_AMT_APPLICATION_MEAN,0.016815865702138565,16454,0.05350772502739775,not predictive,alternative,previous_application.csv
+LIVINGAPARTMENTS_MODE,0.01680898674444884,210197,0.683551919143304,not predictive,core,application_train.csv (raw + engineered)
+POS_SK_DPD_MEAN,0.015862124135079276,18067,0.05875313407499667,not predictive,alternative,POS_CASH_balance.csv
+NAME_HOUSING_TYPE,0.01574893711412488,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+BUREAU_BB_MONTHS_COUNT_SUM,0.01564252600750018,44020,0.1431512128179196,not predictive,bureau,bureau.csv/bureau_balance.csv
+NAME_CONTRACT_TYPE,0.015011797188880948,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+AMT_REQ_CREDIT_BUREAU_MON,0.01497381486397513,41519,0.13501806462942306,not predictive,core,application_train.csv (raw + engineered)
+DEF_30_CNT_SOCIAL_CIRCLE,0.014950773582116477,1021,0.003320249620333846,not predictive,core,application_train.csv (raw + engineered)
+BUREAU_BB_DPD_MONTH_RATIO_MEAN,0.01466315901351993,215276,0.7000686163241813,not predictive,bureau,bureau.csv/bureau_balance.csv
+BUREAU_LOAN_COUNT,0.01463417867344671,44020,0.1431512128179196,not predictive,bureau,bureau.csv/bureau_balance.csv
+COMMONAREA_AVG,0.014263786406737158,214862,0.6987223055084925,not predictive,core,application_train.csv (raw + engineered)
+COMMONAREA_MEDI,0.014195913979134736,214862,0.6987223055084925,not predictive,core,application_train.csv (raw + engineered)
+DEF_60_CNT_SOCIAL_CIRCLE,0.013877245621470398,1021,0.003320249620333846,not predictive,core,application_train.csv (raw + engineered)
+AMT_REQ_CREDIT_BUREAU_DAY,0.013644374988854787,41519,0.13501806462942306,not predictive,core,application_train.csv (raw + engineered)
+PREV_DAYS_DECISION_MAX,0.013405638704848788,16454,0.05350772502739775,not predictive,alternative,previous_application.csv
+AMT_REQ_CREDIT_BUREAU_WEEK,0.013355083827452086,41519,0.13501806462942306,not predictive,core,application_train.csv (raw + engineered)
+AMT_REQ_CREDIT_BUREAU_HOUR,0.01329281324629438,41519,0.13501806462942306,not predictive,core,application_train.csv (raw + engineered)
+BUREAU_CREDIT_TYPE_NUNIQUE,0.01323958063292693,44020,0.1431512128179196,not predictive,bureau,bureau.csv/bureau_balance.csv
+LIVE_CITY_NOT_WORK_CITY,0.01323239305134504,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+PREV_AMT_CREDIT_MEAN,0.013143358419954326,16454,0.05350772502739775,not predictive,alternative,previous_application.csv
+FONDKAPREMONT_MODE,0.012989525328838517,210293,0.6838641071585362,not predictive,core,application_train.csv (raw + engineered)
+INSTAL_COUNT,0.012923917398148677,15868,0.05160207735108469,not predictive,alternative,installments_payments.csv
+COMMONAREA_MODE,0.012917672578007668,214862,0.6987223055084925,not predictive,core,application_train.csv (raw + engineered)
+FLAG_DOCUMENT_6,0.012809752393532917,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+BUREAU_PROLONG_COUNT,0.012687283847825633,44020,0.1431512128179196,not predictive,bureau,bureau.csv/bureau_balance.csv
+NONLIVINGAPARTMENTS_AVG,0.011779004898264707,213512,0.69433216154429,not predictive,core,application_train.csv (raw + engineered)
+NONLIVINGAPARTMENTS_MEDI,0.011778494205801194,213512,0.69433216154429,not predictive,core,application_train.csv (raw + engineered)
+THIN_FILE_FLAG,0.011729076216427476,0,0.0,not predictive,core,application (engineered)
+BUREAU_SUM_AMT_OVERDUE_NOW,0.011729076216427476,44020,0.1431512128179196,not predictive,bureau,bureau.csv/bureau_balance.csv
+BUREAU_MAX_DAYS_OVERDUE,0.011729076216427476,44020,0.1431512128179196,not predictive,bureau,bureau.csv/bureau_balance.csv
+BUREAU_OVERDUE_NOW_RATIO,0.011729076216427476,44020,0.1431512128179196,not predictive,bureau,bureau.csv/bureau_balance.csv
+NONLIVINGAPARTMENTS_MODE,0.011686694091946326,213512,0.69433216154429,not predictive,core,application_train.csv (raw + engineered)
+EXT_SOURCE_MISSING_COUNT,0.010916948283167202,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+PREV_APP_COUNT,0.01088293842688808,16454,0.05350772502739775,not predictive,alternative,previous_application.csv
+AMT_INCOME_TOTAL,0.01075239623671574,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+INCOME_TO_CREDIT_RATIO,0.010376054600209676,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+FLAG_WORK_PHONE,0.010338898850621659,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+HOUR_APPR_PROCESS_START,0.009809045410503654,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+BUREAU_BB_MAX_DPD_STATUS,0.009160936915551442,215276,0.7000686163241813,not predictive,bureau,bureau.csv/bureau_balance.csv
+POS_SK_DPD_MAX,0.009035782929970735,18067,0.05875313407499667,not predictive,alternative,POS_CASH_balance.csv
+FLAG_PHONE,0.007933756361614825,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+CNT_CHILDREN,0.0067847409208805,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+PREV_INSURED_RATIO,0.00675709149681744,17751,0.05772551519152409,not predictive,alternative,previous_application.csv
+FLAG_OWN_CAR,0.0065932140984411094,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+INCOME_TO_ANNUITY_RATIO,0.005977579331654839,12,3.9023501904021696e-05,not predictive,core,application_train.csv (raw + engineered)
+HAS_PREV_APP_HISTORY,0.005221250606877265,0,0.0,not predictive,core,application (engineered)
+HAS_INSTALLMENT_HISTORY,0.004901346744902317,0,0.0,not predictive,core,application (engineered)
+POS_COMPLETED_RATIO,0.0047845902300023705,18067,0.05875313407499667,not predictive,alternative,POS_CASH_balance.csv
+CC_SK_DPD_MAX,0.004752868094631585,220602,0.7173885472525828,not predictive,alternative,credit_card_balance.csv
+INCOME_PER_FAMILY_MEMBER,0.0039712390163995324,2,6.503916984003616e-06,not predictive,core,application_train.csv (raw + engineered)
+CHILDREN_RATIO,0.0035366124333006538,2,6.503916984003616e-06,not predictive,core,application_train.csv (raw + engineered)
+CC_DPD_MONTH_RATIO,0.003378728735771656,220602,0.7173885472525828,not predictive,alternative,credit_card_balance.csv
+CNT_FAM_MEMBERS,0.0032308592051359082,2,6.503916984003616e-06,not predictive,core,application_train.csv (raw + engineered)
+OBS_60_CNT_SOCIAL_CIRCLE,0.003221847166950529,1021,0.003320249620333846,not predictive,core,application_train.csv (raw + engineered)
+OBS_30_CNT_SOCIAL_CIRCLE,0.0032076274597220874,1021,0.003320249620333846,not predictive,core,application_train.csv (raw + engineered)
+FLAG_DOCUMENT_13,0.0027848988865478014,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+CC_PREV_LOAN_NUNIQUE,0.002611856270095982,220602,0.7173885472525828,not predictive,alternative,credit_card_balance.csv
+HAS_CC_HISTORY,0.0024956584085976184,0,0.0,not predictive,core,application (engineered)
+HAS_POS_HISTORY,0.002432723615107206,0,0.0,not predictive,core,application (engineered)
+FLAG_DOCUMENT_16,0.002237175691415469,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+CREDIT_TO_INCOME_PER_MEMBER_RATIO,0.0022270297562007584,2,6.503916984003616e-06,not predictive,core,application_train.csv (raw + engineered)
+NAME_TYPE_SUITE,0.002073785539900691,1292,0.004201530371666336,not predictive,core,application_train.csv (raw + engineered)
+FLAG_DOCUMENT_14,0.001720405522373848,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+FLAG_DOCUMENT_18,0.0009804778297825593,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+FLAG_DOCUMENT_8,0.0009029615126920523,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+FLAG_DOCUMENT_15,0.0008288850383893618,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+WEEKDAY_APPR_PROCESS_START,0.0006760720013693739,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+REG_REGION_NOT_WORK_REGION,0.0006261338086582378,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+FLAG_OWN_REALTY,0.000505679976429069,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+REG_REGION_NOT_LIVE_REGION,0.0003982987306474852,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+FLAG_DOCUMENT_9,0.00027635438168266375,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+FLAG_DOCUMENT_11,0.00025963604118500814,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+FLAG_DOCUMENT_2,0.0002488530520279724,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+FLAG_DOCUMENT_17,0.0001913809283795455,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+FLAG_DOCUMENT_21,0.00016384683662023182,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+LIVE_REGION_NOT_WORK_REGION,0.00010667077943939677,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+FLAG_DOCUMENT_4,0.00010506255272355469,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+FLAG_EMAIL,4.122389465073679e-05,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+FLAG_DOCUMENT_7,2.055836733155117e-05,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+FLAG_MOBIL,1.9785978658255422e-05,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+FLAG_DOCUMENT_19,1.924588623423795e-05,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+FLAG_DOCUMENT_12,9.296984212920748e-06,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+FLAG_DOCUMENT_20,2.4879700317223746e-06,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+FLAG_DOCUMENT_10,1.761585406952289e-06,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+FLAG_DOCUMENT_5,1.0332033063032192e-06,0,0.0,not predictive,core,application_train.csv (raw + engineered)
+FLAG_CONT_MOBILE,8.810742815213944e-07,0,0.0,not predictive,core,application_train.csv (raw + engineered)

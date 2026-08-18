@@ -79,3 +79,53 @@ business framing, and policy population, for user sign-off.
 
 **Next:** Stage 2 — feature engineering across bureau + alternative tables, WOE/IV analysis,
 deliberate missingness treatment (starting with `DAYS_EMPLOYED_ANOM` flag).
+
+**Stage 2 — feature engineering + WOE/IV (same session):**
+- Installed `lightgbm`, `shap`, `matplotlib`, `seaborn` (not present initially); pinned all key
+  package versions to `requirements.txt`. Environment: pandas 3.0.5, numpy 2.4.6, xgboost 3.2.0.
+- Built `src/` as a real package: `config.py`, `cleaning.py` (Stage 1 decisions — XNA gender drop,
+  `DAYS_EMPLOYED_ANOM` flag+null), one feature module per source table
+  (`features_bureau.py`, `features_previous_application.py`, `features_installments.py`,
+  `features_credit_card.py`, `features_pos_cash.py`, `features_application.py`), `woe_iv.py`
+  (WOE/IV calc, Siddiqi convention: WOE=ln(%good/%bad), TARGET==1 is bad), and two orchestrator
+  scripts `build_features.py` / `run_woe_iv.py`.
+- Feature scope: **22 bureau features** (utilization, overdue, active/closed mix, bureau_balance
+  DPD-history aggregates), **40 alternative-data features** across `previous_application`
+  (approval/refusal rate, credit-to-application ratio), `installments_payments` (late-payment
+  ratio, underpayment ratio — direct repayment-punctuality signal), `credit_card_balance`
+  (utilization, ATM drawing share, min-payment shortfall), `POS_CASH_balance` (DPD ratio,
+  completion rate), and **137-141 core features** (raw application fields + engineered
+  demographic/interaction ratios: age, employment tenure, income-to-credit/annuity ratios,
+  region-mismatch count, document count, `EXT_SOURCE_MEAN/STD/MISSING_COUNT`).
+- Added `THIN_FILE_FLAG` (no bureau record at all) and `HAS_PREV_APP_HISTORY` /
+  `HAS_INSTALLMENT_HISTORY` / `HAS_CC_HISTORY` / `HAS_POS_HISTORY` coverage flags now, to be used
+  for the Stage 3 segment-lift analysis — exact thin-file definition still to be confirmed with
+  user at Stage 3 kickoff (built it into the feature table already since it's cheap, but treating
+  it as a proposal, not locked in).
+- Ran full pipeline over all 8 raw CSVs (largest: `installments_payments` 13.6M rows,
+  `bureau_balance` 27.3M rows) — completed without memory issues (16GB machine). Output:
+  `data/processed/train_features.parquet` (307,507 rows × 205 cols) and `test_features.parquet`
+  (48,744 rows × 204 cols, no TARGET). Row-count assertion after each merge confirmed no
+  fan-out from the left joins.
+- **WOE/IV results** (`outputs/tables/woe_iv_summary.csv`, `outputs/plots/top30_iv_features.png`,
+  `outputs/plots/top_feature_woe_by_bucket.png`): of 203 features, 104 not predictive (IV<0.02),
+  91 weak (0.02-0.1), 5 medium (0.1-0.3), 2 strong (0.3-0.5), 1 flagged suspicious
+  (`EXT_SOURCE_MEAN`, IV=0.608 — not leakage, just a composite of three already-strong known
+  Home Credit predictors, will caveat in the technical write-up rather than drop it).
+  Top individual features: `EXT_SOURCE_3` (0.329), `EXT_SOURCE_2` (0.306), `EXT_SOURCE_1`
+  (0.151), `BUREAU_DEBT_TO_CREDIT_RATIO_MEAN` (0.139, bureau), `DAYS_EMPLOYED`/`EMPLOYED_YEARS`
+  (0.111). Best alternative-data features land in the 0.05-0.07 "weak" band individually
+  (`PREV_CREDIT_TO_APPLICATION_RATIO_MEAN` 0.070, `PREV_REFUSED_RATIO` 0.069, `CC_UTILIZATION_MEAN`
+  0.064, `INSTAL_LATE_RATIO` 0.062) — expected at this stage; the real test of whether alternative
+  data earns its place is combined/segment lift in Stage 3, not individual univariate IV.
+- Sanity-checked WOE monotonicity for the top feature in each bucket (core/bureau/alternative) —
+  all three show clean, monotonic WOE trends across bins, which is the standard scorecard
+  validation check and a good sign the binning/aggregation logic is sound.
+- **Bug fixed along the way**: initial IV run errored on `OCCUPATION_TYPE`/`ORGANIZATION_TYPE` —
+  pandas 3.0 uses a native `str` dtype instead of `object` for strings, so the categorical-feature
+  auto-detection (`dtype == object`) silently missed them and tried to quantile-bin text. Fixed by
+  switching to `pd.api.types.is_numeric_dtype` instead of dtype-equality checks
+  (`src/woe_iv.py`) — worth remembering for pandas 3.x generally, not just this project.
+
+**Next:** Stage 3 — modeling (bureau-only baseline vs. fused/ensemble), starting with confirming
+the exact thin-file segment definition before training.
