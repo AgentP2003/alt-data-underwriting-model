@@ -73,6 +73,36 @@ deciling/policy cutoffs, drift monitoring, champion-challenger, and a Streamlit 
   chronological proxy — flagged explicitly as an imperfect workaround in the technical write-up,
   not presented as a real time-based validation.
 
+## Locked-in decisions (Stage 3 — modeling)
+
+- **Thin-file segment definition (user-confirmed, strict)**: zero bureau records
+  (`BUREAU_LOAN_COUNT` null). 14.3% of population.
+- **Split**: one fixed 70/15/15 train/valid/test, stratified by `TARGET`, `RANDOM_STATE=42`,
+  saved to `data/processed/split_assignment.parquet`. Reused by every later stage. Separate from
+  the Stage 6 OOT split (no real calendar date available — see Stage 1 caveat).
+- **Five models trained** (`src/model1_bureau_baseline.py`, `model1c_bureau_xgb.py`,
+  `model2a_fused.py`, `model2b_ensemble.py`; alt-only model is produced inside
+  `model2b_ensemble.py`), test-split Gini:
+  | Model | Gini | Notes |
+  |---|---|---|
+  | Model 1 — bureau-only WOE logistic | 0.505 | the brief's Model 1 |
+  | Model 1c — bureau-only XGBoost (ablation, not in brief) | 0.541 | isolates model-class effect |
+  | Alt-data-only XGBoost | 0.360 | standalone, zero bureau/core input |
+  | Model 2a — fused XGBoost (bureau+alt+core) | 0.585 | the brief's Model 2, feature-level fusion |
+  | Model 2b — ensemble (Model 1 + alt, logistic-stacked) | 0.538 | the brief's Model 2, ensemble variant |
+- **Fusion beat ensemble** (0.585 vs 0.538 Gini) — expected: trees capture bureau×alt
+  interactions a linear two-score blend can't. Frame the trade-off honestly in the write-up:
+  fusion wins on performance, ensemble wins on keeping Model 1 fully separate/auditable (relevant
+  if bureau-model explainability is a hard regulatory requirement).
+- **Headline finding**: isolating the alternative-data effect from the model-class effect
+  (Model 2a − Model 1c, same model type, only differ in features) gives **+0.040 Gini in the
+  full-bureau segment vs +0.065 Gini in the thin-file segment** — alternative data adds ~63%
+  more lift exactly where bureau data is weakest. This is the central result — use it as the
+  headline finding in Stage 8's memo and both final write-ups.
+- **Stacking design choice**: the Model 2b meta-learner is fit on the VALID split's base-learner
+  scores (not train), evaluated on test — a simplified two-way-split alternative to full k-fold
+  OOF stacking. Document this as a scope trade-off in the technical write-up, not silently.
+
 ## Working style (per user's brief)
 
 - Work stage by stage (see `docs/underwriting_project_prompt.md` for the full original brief,

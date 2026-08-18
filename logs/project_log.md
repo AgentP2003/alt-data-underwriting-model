@@ -129,3 +129,60 @@ deliberate missingness treatment (starting with `DAYS_EMPLOYED_ANOM` flag).
 
 **Next:** Stage 3 — modeling (bureau-only baseline vs. fused/ensemble), starting with confirming
 the exact thin-file segment definition before training.
+
+**Stage 3 — modeling (same session):**
+- **User confirmed the strict thin-file definition**: zero bureau records (`BUREAU_LOAN_COUNT`
+  is null). 44,020 / 307,507 applicants (14.3%).
+- Built `src/split.py`: one fixed 70/15/15 train/valid/test split, stratified by `TARGET`, saved
+  to `data/processed/split_assignment.parquet` so every stage references the identical split.
+  This is separate from the Stage 6 OOT split (no real calendar date in this dataset — see
+  Stage 1 caveat).
+- Built `src/metrics.py` (Gini, KS, PSI — Siddiqi WOE convention, TARGET==1 is bad) and
+  `src/woe_encoder.py` (fit-on-train/transform-anywhere WOE encoder — bin edges and WOE values
+  are learned on train only, then applied unchanged elsewhere, unlike the exploratory
+  `woe_iv.py` pass from Stage 2).
+- **Model 1 (bureau-only WOE logistic)**: `src/feature_selection.py` deduped near-identical
+  feature families (raw days vs. years, the AVG/MODE/MEDI building-stat triplets, `EXT_SOURCE_MEAN`/
+  `STD` vs. the three components) before ranking by IV, landing on 37 features (9 bureau, 28
+  core/demographic) at IV≥0.03. Test Gini = **0.505**, KS = 0.383. Stable across train/valid/test
+  (no overfitting) and PSI(train, test) = 0.0003 (expected — random stratified split, not a real
+  time split).
+- **Added an ablation not in the original brief**: `src/model1c_bureau_xgb.py` — same 37
+  bureau+core features as Model 1, but XGBoost instead of WOE-logistic. This isolates the
+  "switching model class" effect from the "adding alternative data" effect, which a straight
+  Model 1 (logistic) vs Model 2a (XGBoost, fused) comparison would otherwise conflate. Test Gini
+  = **0.541** — i.e. model-class switch alone buys +0.036 Gini over Model 1.
+- **Model 2a (feature-level fusion)**: `src/model2a_fused.py`, single XGBoost on all 203
+  bureau+alternative+core features (categorical dtype native support, early-stopped on valid AUC
+  at iteration 1401/2000). Test Gini = **0.585**, KS = 0.449 — i.e. adding alternative data on
+  top of Model 1c buys another +0.044 Gini (larger than the model-class effect itself).
+- **Model 2b (ensemble/stacking)**: `src/model2b_ensemble.py` — a separate alt-data-only
+  XGBoost model (40 features, no bureau/core at all) scores Gini=0.360 standalone — genuinely
+  predictive on its own, with zero bureau or demographic input. Blended with Model 1's score via
+  a logistic meta-learner (deliberately fit on the VALID split's base-learner scores, not train,
+  so the blend isn't just learning to trust whichever base model memorized train hardest — a
+  simplified two-way-split alternative to full k-fold OOF stacking, documented as a scope
+  trade-off in the technical write-up). Test Gini = **0.538** — better than Model 1 alone but
+  worse than Model 2a's feature-level fusion.
+- **Verdict on fusion vs. ensemble** (as the brief asked to compare): **feature-level fusion
+  (Model 2a) beat ensemble/stacking (Model 2b)** on this dataset (0.585 vs 0.538 Gini) — trees
+  can learn bureau×alternative interactions a linear two-score blend can't. Will frame in the
+  write-up as the expected real-world trade-off: fusion performs better but is one opaque model;
+  ensemble keeps Model 1 as a fully separate, auditable component with alt-data as a bolt-on
+  override signal, which is the more realistic production path when bureau-model explainability
+  is a hard regulatory requirement.
+- **Segment lift — the central finding**: computed Gini separately for thin-file vs full-bureau
+  applicants (`outputs/tables/segment_lift.csv`). Alternative data's incremental lift (Model 2a
+  minus Model 1c, i.e. isolating the data effect from the model-class effect) is **+0.040 Gini in
+  the full-bureau segment vs +0.065 Gini in the thin-file segment** — alternative data adds
+  ~63% more discriminatory lift exactly where bureau data is weakest. This is the headline result
+  for the interview story and for Stage 8's memo. Chart: `outputs/plots/alt_data_lift_by_segment.png`.
+  Also notable: the alt-only model's Gini is essentially flat across segments (0.358 full-bureau
+  vs 0.371 thin-file) — alternative data's *own* discriminatory power doesn't depend on whether
+  someone has a bureau file, which is exactly why it's useful as a complement.
+- All comparison/segment tables in `outputs/tables/model_comparison.csv` and `segment_lift.csv`;
+  plots in `outputs/plots/` (`model_comparison_gini.png`, `segment_lift_thin_file.png`,
+  `alt_data_lift_by_segment.png`, `roc_curves.png`). Models saved to `models/`.
+
+**Next:** Stage 4 — SHAP explainability (global + local), compared against the Stage 2 WOE/IV
+findings.
