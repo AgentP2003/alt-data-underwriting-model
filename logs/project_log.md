@@ -54,3 +54,28 @@ Chronological, messy record of sessions — decisions, blockers, resolutions, ne
 
 **Next:** Stage 1 — propose bad-outcome definition (using `TARGET` directly, no proxy needed),
 business framing, and policy population, for user sign-off.
+
+**Stage 1 proposal + sign-off (same session):**
+- Checked contract type mix (90.5% Cash / 9.5% Revolving, bad rates 8.3% / 5.5%), the
+  `DAYS_EMPLOYED == 365243` anomaly (~18% of rows, mostly pensioners — known Home Credit
+  placeholder for "not employed"), `CODE_GENDER == 'XNA'` (4 rows), and top missingness columns
+  (mostly building/apartment-detail fields, 65-70% missing — likely genuinely not collected for
+  many applicants, will treat as informative missingness in Stage 2, not drop the columns outright
+  without checking IV first).
+- Proposed: use `TARGET` as-is; three-way decision framing (auto-approve/review/decline); keep
+  both contract types as a feature; drop the 4 XNA gender rows; flag+null out the
+  `DAYS_EMPLOYED` anomaly rather than excluding those applicants; reserve `application_test` for
+  the Streamlit demo only; flagged the lack of a real calendar-date field as a limitation for
+  Stage 6.
+- **User approved all of it**, with one correction: **explicitly treat `application_train` as an
+  already-disbursed/originated population, not a raw applicant pool, and carry that framing
+  consistently through every downstream artifact** (README, CLAUDE.md, technical summary,
+  business summary, Stage 8 memo, Streamlit copy) — not just as a footnote in Stage 1. Updated
+  `CLAUDE.md` with a `⚠️ CRITICAL FRAMING` block spelling out exactly how to phrase this
+  everywhere (portfolio risk model refining an *existing* approval policy, not a from-scratch
+  accept/decline decision — no reject-inference data available). Updated `README.md`'s framing
+  note to match. **This is a standing constraint for the rest of the project — check `CLAUDE.md`
+  before writing any user-facing description of what the model does.**
+
+**Next:** Stage 2 — feature engineering across bureau + alternative tables, WOE/IV analysis,
+deliberate missingness treatment (starting with `DAYS_EMPLOYED_ANOM` flag).

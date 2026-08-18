@@ -10,6 +10,12 @@ application behavior, installment payment patterns, POS/credit card usage, demog
 fused with bureau data to extend coverage and lift performance, especially for applicants with
 thin or no bureau history.
 
+**Framing note:** `application_train` is Home Credit's *already-disbursed* loan population, not a
+raw applicant pool — there's no reject-inference data. So this model is framed as a **portfolio
+risk model that refines an existing approval policy** (tightening/loosening cutoffs, adding a
+manual-review tier for borderline scores) rather than a from-scratch accept/decline decision on
+unknown applicants. See `docs/technical_summary.md` for the full limitation discussion.
+
 ## Status
 
 Project scaffolding in progress — see [`logs/project_log.md`](logs/project_log.md) for the current

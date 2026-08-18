@@ -32,6 +32,47 @@ deciling/policy cutoffs, drift monitoring, champion-challenger, and a Streamlit 
   Claude Code to unzip/organize into `data/raw/`.
 - **Version control**: plain git repo initialized locally (no remote yet as of project start).
 
+## Locked-in decisions (Stage 1 — target & business framing)
+
+- **Target**: use `TARGET` directly, no proxy. 1 = payment difficulty on early installments of
+  *this* loan, 0 = no difficulty. Base rate 8.07% bad (24,825 / 307,511).
+- **⚠️ CRITICAL FRAMING — this population is already-disbursed loans, not raw applicants.**
+  `application_train` is Home Credit's *originated/funded* population — every row is a loan that
+  was actually approved and disbursed in reality. There is no reject-inference data (declined
+  applicants aren't in this dataset at all). **This must be reflected consistently everywhere the
+  business problem is described** (README, docs/technical_summary.md, docs/business_summary.md,
+  the Stage 8 risk-committee memo, and any Streamlit copy):
+  - **Do NOT frame this as** "should we lend to this applicant at all" / a raw pre-approval
+    screen on the general public.
+  - **DO frame this as**: "given Home Credit's historical approval policy, re-score risk within
+    the population of applicants who were approved and funded" — i.e. a portfolio risk model /
+    underwriting model *rebuild* on booked accounts, used to refine an *existing* approval policy
+    (tighten/loosen cutoffs, add a referral tier, decide who needs manual review) rather than to
+    invent a from-scratch reject/accept decision. This is realistic — most underwriting model
+    rebuilds in industry work exactly this way, since true reject data is rarely available (reject
+    inference is its own hard problem, out of scope here).
+  - The three-way decision framing (auto-approve / manual review / decline) should be understood
+    as re-underwriting logic applied at renewal/repeat-application or portfolio-review time, not
+    a first-time greenlight/redline decision on unknown applicants.
+  - State this limitation explicitly in the technical write-up's limitations section, and in
+    plain language in the business write-up (e.g. "this model refines who we approve and on what
+    terms, using loans we've already booked — it doesn't yet tell us how it would treat people we
+    currently reject, which would need a separate reject-inference study").
+- **Policy population**: keep both Cash loans (90.5%, 8.3% bad) and Revolving loans (9.5%, 5.5%
+  bad) — include `NAME_CONTRACT_TYPE` as a feature/segment rather than restricting to one product.
+- **`CODE_GENDER == 'XNA'`**: 4 rows, data artifact — drop.
+- **`DAYS_EMPLOYED == 365243`** (~18% of rows, mostly pensioners): placeholder for "not currently
+  employed," not a real tenure value. Not a population exclusion (pensioners are a legitimate
+  segment) — instead treat as missingness-as-signal: add flag `DAYS_EMPLOYED_ANOM` (1/0) and set
+  the underlying value to NaN before any ratio/interaction features are built from it.
+- **`application_test.csv`**: no `TARGET` — reserved for the Streamlit demo only (scoring
+  unlabeled applicants), never used for metrics. All train/validation/OOT splits come from
+  `application_train` only.
+- **No true time-based OOT split available**: dataset has no calendar date, only relative
+  `DAYS_*` offsets. For Stage 6 drift work, `SK_ID_CURR` order will be used as a rough
+  chronological proxy — flagged explicitly as an imperfect workaround in the technical write-up,
+  not presented as a real time-based validation.
+
 ## Working style (per user's brief)
 
 - Work stage by stage (see `docs/underwriting_project_prompt.md` for the full original brief,
