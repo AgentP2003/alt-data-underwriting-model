@@ -333,3 +333,28 @@ swap-set analysis, approval/bad-rate business impact).
 **Next:** Stage 8 — business recommendation memo (risk-committee-style write-up pulling together
 performance, recommended cutoff, portfolio impact, limitations, and monitoring plan from all
 prior stages).
+
+**Stage 8 — business recommendation memo (same session):**
+- Wrote `docs/risk_committee_memo.md` — pulls together every prior stage into a single
+  risk-committee-facing document: recommendation (pilot Model 2a via champion-challenger, with a
+  two-stage bureau-first/fused-for-thin-file policy rather than immediate full cutover),
+  performance table, segment impact, Stage 5's proposed cutoffs, Stage 7's business impact
+  numbers, limitations, and Stage 6's monitoring plan.
+- **New analysis done specifically for this memo's limitations section**: checked how much of
+  the "alternative data" story is genuinely external vs. Home Credit's own repeat-customer
+  history. Of the 44,020 no-bureau-file applicants, **95% still have some prior Home Credit
+  history** (previous applications, installments, card/POS usage) — only **0.7% of the total
+  population (2,200 applicants) is a true blank slate** with neither a bureau file nor any
+  internal history. This is an important, previously-unstated caveat: the demonstrated lift
+  mainly benefits *repeat* thin-file customers, not brand-new-to-any-lender applicants, since
+  this dataset's "alternative" tables are Home-Credit-internal behavioral history, not truly
+  external sources (telecom/utility/psychometric) as the original brief's motivating framing
+  described. Flagged as the single most important caveat in Section 6 of the memo, and will
+  carry into the technical/business write-ups.
+- Memo also explicitly recommends a **two-stage policy** (bureau model first for full-bureau
+  applicants, fused model specifically for thin-file/no-bureau applicants) rather than a full
+  model swap — directly addressing the brief's Stage 3 ask about a realistic production
+  compromise between the fusion and ensemble approaches.
+
+**Next:** Stage 9 — Streamlit field-officer demo (login/role screen, applicant scoring form,
+SHAP-based plain-language explanation, optional portfolio dashboard tab).
