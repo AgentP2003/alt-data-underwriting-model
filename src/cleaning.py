@@ -1,4 +1,4 @@
-"""Application-level cleaning decided in Stage 1 (see CLAUDE.md for rationale)."""
+"""Application-level cleaning: policy-population and anomaly-handling decisions."""
 import numpy as np
 import pandas as pd
 
