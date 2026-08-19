@@ -42,6 +42,7 @@ kaggle.json
 # Raw downloaded archive (already unzipped into data/raw/)
 *.zip
 
-# Write-ups and build log kept local only, not pushed to the public repo
+# Write-ups, build log, and internal decision notes kept local only, not pushed to the public repo
 docs/
 logs/
+CLAUDE.md

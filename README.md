@@ -14,29 +14,24 @@ thin or no bureau history.
 raw applicant pool — there's no reject-inference data. So this model is framed as a **portfolio
 risk model that refines an existing approval policy** (tightening/loosening cutoffs, adding a
 manual-review tier for borderline scores) rather than a from-scratch accept/decline decision on
-unknown applicants. See `docs/technical_summary.md` for the full limitation discussion.
+unknown applicants.
 
 ## Status
 
 **Complete** — all 9 stages built, both final write-ups delivered. Headline result: fusing
 alternative data with bureau data adds +0.040 Gini for full-bureau applicants vs. **+0.065 Gini
-for thin-file applicants** — ~63% more lift exactly where bureau data is weakest. See
-[`logs/project_log.md`](logs/project_log.md) for the full chronological build log and
-[`CLAUDE.md`](CLAUDE.md) for the decision summary.
+for thin-file applicants** — ~63% more lift exactly where bureau data is weakest.
 
 ## Structure
 
 | Path | Contents |
 |---|---|
-| `data/raw/` | Unmodified Kaggle CSVs |
-| `data/interim/` | Intermediate joined/cleaned tables |
-| `data/processed/` | Final model-ready feature tables |
-| `models/` | Trained model artifacts |
+| `data/raw/` | Unmodified Kaggle CSVs (not tracked here — competition data, not redistributed) |
+| `data/interim/`, `data/processed/` | Intermediate and model-ready feature tables |
+| `models/` | Trained model artifacts (Model 2a, the deployed champion candidate) |
 | `outputs/plots/`, `outputs/tables/` | Charts and tables (WOE/IV, deciles, PSI, SHAP) |
 | `app/` | Streamlit field-officer demo |
-| `docs/` | Technical and business write-ups |
-| `logs/project_log.md` | Chronological session log |
-| `src/` | Reusable Python modules |
+| `src/` | Reusable Python modules — the full reproducible pipeline |
 
 ## Approach at a glance
 
@@ -50,6 +45,5 @@ for thin-file applicants** — ~63% more lift exactly where bureau data is weake
    applicant.
 5. Deciling, drift monitoring, and a simulated champion-challenger A/B test.
 
-Full write-ups: [`docs/technical_summary.md`](docs/technical_summary.md) (DS/risk audience) and
-[`docs/business_summary.md`](docs/business_summary.md) (business audience) — produced at project
-completion.
+The technical write-up, business write-up, and risk-committee memo produced at project completion
+are kept as local documents rather than published in this repo.
