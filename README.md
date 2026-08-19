@@ -18,8 +18,11 @@ unknown applicants. See `docs/technical_summary.md` for the full limitation disc
 
 ## Status
 
-Project scaffolding in progress — see [`logs/project_log.md`](logs/project_log.md) for the current
-stage and [`CLAUDE.md`](CLAUDE.md) for the full decision log.
+**Complete** — all 9 stages built, both final write-ups delivered. Headline result: fusing
+alternative data with bureau data adds +0.040 Gini for full-bureau applicants vs. **+0.065 Gini
+for thin-file applicants** — ~63% more lift exactly where bureau data is weakest. See
+[`logs/project_log.md`](logs/project_log.md) for the full chronological build log and
+[`CLAUDE.md`](CLAUDE.md) for the decision summary.
 
 ## Structure
 

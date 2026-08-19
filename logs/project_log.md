@@ -403,3 +403,29 @@ SHAP-based plain-language explanation, optional portfolio dashboard tab).
   via the dev-server tooling going forward.
 
 **Next:** Final deliverables — `docs/technical_summary.md` and `docs/business_summary.md`.
+
+**Final deliverables (same session) — project complete:**
+- Verified every headline number against the actual output tables (`model_comparison.csv`,
+  `segment_lift.csv`, `woe_iv_summary.csv`, `feature_manifest.csv`, `decile_table.csv`) before
+  writing either document, rather than relying on session memory of the numbers.
+- Wrote `docs/technical_summary.md` — full DS/risk-audience write-up covering dataset/fusion
+  approach, feature engineering + WOE/IV, the five-model comparison (incl. the Model 1c ablation
+  and why it exists), the segment-lift headline finding, SHAP explainability + its comparison to
+  WOE/IV, deciling/rank-ordering, drift monitoring (real + simulated stress scenario), the
+  champion-challenger simulation, the Streamlit deployment, and six numbered technical
+  limitations (disbursed-population scope, the repeat-customer-vs-external-data caveat, no true
+  OOT validation, simplified stacking design, fusion's interpretability cost, and the
+  retrospective nature of the A/B simulation).
+- Wrote `docs/business_summary.md` — plain-language version for a non-technical audience. No
+  Gini/KS/SHAP terminology; findings translated to intuitive statements (e.g. "alternative data
+  adds the most value exactly where the bureau report has the least to offer," "roughly 1 in 5
+  fewer bad loans... or about 14 percentage points more approvals"). Embeds two of the plots
+  (decile bad-rate chart, champion-challenger trade-off curve) as the brief specifically asked for
+  simple visuals in this document. Carries the same repeat-customer caveat and disbursed-population
+  scope limitation from the technical doc, in plain language.
+- Updated `README.md` status section to reflect project completion with the headline finding.
+
+**Project status: all 9 stages complete, both final write-ups delivered.** Repo is in a
+finished, coherent state: `docs/` has all three write-ups (technical, business, risk-committee
+memo), `app/streamlit_app.py` is a working demo, `src/` holds the full reproducible pipeline,
+`outputs/` has every supporting table and chart referenced across all documents.
