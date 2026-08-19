@@ -41,3 +41,7 @@ kaggle.json
 
 # Raw downloaded archive (already unzipped into data/raw/)
 *.zip
+
+# Write-ups and build log kept local only, not pushed to the public repo
+docs/
+logs/
