@@ -3,15 +3,25 @@ data/raw/*
 !data/raw/.gitkeep
 data/interim/*
 !data/interim/.gitkeep
+
+# data/processed/*: exclude by default (large derived tables, e.g. train_features.parquet is
+# ~77MB), but explicitly allow the small artifacts the deployed Streamlit app needs at runtime.
 data/processed/*
 !data/processed/.gitkeep
+!data/processed/demo_template_row.pkl
+!data/processed/demo_category_dtypes.pkl
+!data/processed/demo_lookup_population.pkl
 
-# Model artifacts (can be large; track via README pointers instead)
+# Model artifacts: exclude by default, but track the fused model (Model 2a) the Streamlit app
+# actually serves. Other models (Model 1, 1c, 2b) stay untracked -- reproducible from src/, and
+# not needed for the deployed app.
 models/*.pkl
 models/*.joblib
 models/*.txt
 models/*.json
 !models/.gitkeep
+!models/model2a_fused.json
+!models/model2a_fused_meta.joblib
 
 # Python
 __pycache__/

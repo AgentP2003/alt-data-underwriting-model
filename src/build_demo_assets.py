@@ -9,6 +9,10 @@
   this pandas/pyarrow version, which then breaks XGBoost's categorical-split prediction path.
 - outputs/tables/demo_sample_applicants.csv: a curated list of real test-split SK_ID_CURR values
   for the "existing applicant lookup" tab (the four Stage 4 SHAP examples + a random sample).
+- data/processed/demo_lookup_population.pkl: a ~500-row slice of the full feature table (the
+  curated samples + a random draw) for the Streamlit app's lookup tab to run against, instead of
+  the full 307k-row / 77MB train_features.parquet -- keeps the deployed repo small. Pickle, not
+  parquet, for the same category-dtype reason as the template row above.
 
 Run: python -m src.build_demo_assets
 """
@@ -21,6 +25,8 @@ from .split import create_or_load_split
 
 TEMPLATE_PATH = config.DATA_PROCESSED / "demo_template_row.pkl"
 CATEGORY_DTYPES_PATH = config.DATA_PROCESSED / "demo_category_dtypes.pkl"
+LOOKUP_POPULATION_PATH = config.DATA_PROCESSED / "demo_lookup_population.pkl"
+LOOKUP_POPULATION_SIZE = 500
 
 EXCLUDE_FROM_TEMPLATE = {config.ID_COL, config.TARGET_COL}
 
@@ -65,6 +71,21 @@ def build_sample_applicants(df: pd.DataFrame, split: pd.DataFrame) -> pd.DataFra
     return sample.drop_duplicates(subset=[config.ID_COL])
 
 
+def build_lookup_population(df: pd.DataFrame, split: pd.DataFrame, sample_ids: list) -> pd.DataFrame:
+    """Small deployable slice for the Streamlit lookup tab: the curated sample applicants plus a
+    random draw from the test split, up to LOOKUP_POPULATION_SIZE rows total."""
+    df = df.merge(split, on=config.ID_COL)
+    test_df = df[df["split"] == "test"]
+
+    curated = test_df[test_df[config.ID_COL].isin(sample_ids)]
+    n_more = max(0, LOOKUP_POPULATION_SIZE - len(curated))
+    remainder = test_df[~test_df[config.ID_COL].isin(sample_ids)]
+    extra = remainder.sample(n=min(n_more, len(remainder)), random_state=config.RANDOM_STATE)
+
+    lookup = pd.concat([curated, extra]).drop(columns=["split"]).reset_index(drop=True)
+    return lookup
+
+
 def main():
     df = pd.read_parquet(config.DATA_PROCESSED / "train_features.parquet")
     for c in df.columns:
@@ -85,6 +106,11 @@ def main():
     sample.to_csv(sample_path, index=False)
     print(f"Saved {sample_path}")
     print(sample.to_string(index=False))
+
+    lookup = build_lookup_population(df, split, sample[config.ID_COL].tolist())
+    joblib.dump(lookup, LOOKUP_POPULATION_PATH)
+    print(f"Saved {LOOKUP_POPULATION_PATH} ({len(lookup)} rows, "
+          f"{LOOKUP_POPULATION_PATH.stat().st_size / 1024:.0f} KB)")
 
 
 if __name__ == "__main__":

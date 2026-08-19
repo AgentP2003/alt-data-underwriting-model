@@ -61,13 +61,12 @@ def load_sample_applicants():
     return pd.read_csv(config.OUTPUTS_TABLES / "demo_sample_applicants.csv")
 
 
-@st.cache_data
-def load_full_population():
-    df = pd.read_parquet(config.DATA_PROCESSED / "train_features.parquet")
-    for c in df.columns:
-        if df[c].dtype == "object" or str(df[c].dtype) == "str":
-            df[c] = df[c].astype("category")
-    return df
+@st.cache_resource
+def load_lookup_population():
+    # a ~500-row deployable slice, not the full 307k-row/77MB train_features.parquet -- see
+    # src/build_demo_assets.py. Pickle preserves category dtype exactly (see Stage 9 notes on
+    # why a parquet round-trip or plain reload breaks XGBoost's categorical splits here).
+    return joblib.load(config.DATA_PROCESSED / "demo_lookup_population.pkl")
 
 
 @st.cache_data
@@ -229,8 +228,12 @@ def new_applicant_page(booster, features, explainer, template, decile_table, pol
 
 def lookup_applicant_page(booster, features, explainer, decile_table, policy_summary):
     st.subheader("Look Up an Existing Applicant")
+    st.caption(
+        "This demo searches a sample of ~500 real applicant files (a production deployment "
+        "would query the full loan management system, not a static sample)."
+    )
     samples = load_sample_applicants()
-    full_df = load_full_population()
+    full_df = load_lookup_population()
 
     label_map = {
         f"{row.SK_ID_CURR} -- {row.sample_label.replace('_', ' ')}": row.SK_ID_CURR
@@ -245,7 +248,7 @@ def lookup_applicant_page(booster, features, explainer, decile_table, policy_sum
 
     row = full_df[full_df[config.ID_COL] == sk_id]
     if row.empty:
-        st.error("Applicant ID not found.")
+        st.error("Applicant ID not in this demo's sample set. Try one of the dropdown options above.")
         return
 
     st.caption(f"Applicant SK_ID_CURR = {sk_id}")
