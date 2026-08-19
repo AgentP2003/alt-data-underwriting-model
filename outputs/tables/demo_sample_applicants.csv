@@ -1,0 +1,9 @@
+SK_ID_CURR,sample_label,score,TARGET,THIN_FILE_FLAG
+216584,thin_file_low_risk,0.0026810966,0,1
+163956,thin_file_high_risk,0.7642774,1,1
+112538,thin_file_random,0.2905389,0,1
+330490,thin_file_random,0.06860259,0,1
+319545,full_bureau_low_risk,0.0007533367,0,0
+360146,full_bureau_high_risk,0.83362114,1,0
+181301,full_bureau_random,0.06426212,0,0
+218625,full_bureau_random,0.079620875,0,0

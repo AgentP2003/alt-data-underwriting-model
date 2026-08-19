@@ -358,3 +358,48 @@ prior stages).
 
 **Next:** Stage 9 — Streamlit field-officer demo (login/role screen, applicant scoring form,
 SHAP-based plain-language explanation, optional portfolio dashboard tab).
+
+**Stage 9 — Streamlit field-officer demo (same session):**
+- Built `app/streamlit_app.py` on Model 2a (the fused champion candidate), with three pages:
+  **Score New Applicant** (intake form -> decision badge + plain-language SHAP), **Look Up
+  Existing Applicant** (search real test-split applicants by ID, incl. the four Stage 4 SHAP
+  examples), and **Portfolio Dashboard** (Branch-Manager-only: decile bad-rate chart, model
+  comparison, drift status) — plus a login/role screen gating the dashboard to the "Branch
+  Manager" role only.
+- **Design decision on the intake form**: Model 2a needs 203 features; a field officer can
+  realistically type ~20. Built `src/inference.py` to start from a population-median/mode
+  "template" row, overwrite only the officer-entered fields, null out bureau/alternative-data
+  columns when the officer indicates the applicant has no such history (consistent with how
+  missingness is treated everywhere else in this project), and recompute engineered ratios via
+  the *same* `features_application.build_application_features()` used in training, so the demo
+  path can't silently drift out of sync with the real feature pipeline. `EXT_SOURCE_*` and other
+  backend-only signals stay at population-typical values in this flow, stated explicitly in the
+  UI caption.
+- **Two real bugs hit and fixed, both worth remembering for future pandas 3.0 / XGBoost work**:
+  1. `demo_template_row` was originally saved as parquet; reloading it silently downgraded pandas
+     `category` dtype back to plain `str`, which then made XGBoost reject the DataFrame
+     (`enable_categorical=True` requires actual category dtype). Fixed by saving via pickle
+     (`joblib.dump`) instead — parquet round-trips are not safe for this dtype on the current
+     pandas/pyarrow combination.
+  2. Worse: **pandas 3.0 silently downgrades a `category` column to plain `str` dtype on ordinary
+     scalar assignment** (`row[col] = "some value"`), which is exactly what building a scoring
+     row from form inputs does repeatedly. This broke prediction even with the pickle fix, since
+     every field the form overwrote un-categorized that column. Fixed by capturing each
+     categorical column's exact training-time `CategoricalDtype` once (`demo_category_dtypes.pkl`,
+     built by `src/build_demo_assets.py`) and reapplying it via `.astype(dtype)` at the end of
+     `build_scoring_row()`. Confirmed via direct scoring test that a "no bureau, no alt-data
+     history" applicant now correctly scores higher risk (5.2%) than the identical profile with
+     full history (2.6%).
+  3. Smaller UI bug caught in browser testing: `str.capitalize()` on the plain-language SHAP
+     driver sentences was lowercasing embedded values like `"F"` -> `"f"`. Fixed to only
+     uppercase the first character.
+- **Verified end-to-end in the actual running app** (not just backend unit tests): logged in as
+  both roles, submitted the new-applicant form with default and no-history states (score moved
+  4.5% vs 2.4% as expected, decile 5 vs 3), looked up two real sample applicants (thin-file
+  low-risk -> green APPROVE at 0.2%; thin-file high-risk -> red DECLINE at 75.5%, matching the
+  historical actual outcome), and confirmed the Portfolio Dashboard chart/tables/drift panel
+  all render correctly for the Branch Manager role only.
+- Added `.claude/launch.json` (`streamlit run app/streamlit_app.py`) so the app can be previewed
+  via the dev-server tooling going forward.
+
+**Next:** Final deliverables — `docs/technical_summary.md` and `docs/business_summary.md`.
