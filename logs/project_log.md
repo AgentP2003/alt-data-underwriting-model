@@ -298,3 +298,38 @@ feature-level drift, not just score drift).
 
 **Next:** Stage 7 — champion-challenger / A/B simulation (baseline vs. alternative-data model,
 swap-set analysis, approval/bad-rate business impact).
+
+**Stage 7 — champion-challenger / A/B simulation (same session):**
+- Built `src/champion_challenger.py`. **Champion = Model 1** (bureau-only WOE logistic, "the
+  current baseline"), **Challenger = Model 2a** (fused XGBoost). Both scored on the same held-out
+  test population (46,127 applicants) for a fair like-for-like comparison — this is a simulated
+  A/B (swap-set analysis on historical data), not a live randomized test, and framed that way in
+  the write-up.
+- **Approval-rate/bad-rate trade-off curve** (`outputs/plots/champion_challenger_tradeoff.png`):
+  challenger's curve sits strictly below the champion's at every approval rate from 5% to 95% —
+  full dominance, not just an improvement at one arbitrary cutoff.
+- **At matched 50% approval rate** (same book size as Stage 5's auto-approve band): champion bad
+  rate 2.94% -> challenger bad rate 2.31% — a **21.6% relative bad-rate reduction** at the same
+  approval volume.
+- **At matched bad rate** (holding champion's 2.94% bad rate fixed): challenger can approve
+  **63.9%** of applicants vs. champion's 50% — **+13.9 percentage points more approvals at the
+  same risk level**. This is the more business-friendly framing ("grow the book without adding
+  risk") vs. the bad-rate-reduction framing above ("same book, less risk") — reported both since
+  a risk committee memo would want either lens depending on the current growth vs. risk-appetite
+  priority.
+- **Swap-set analysis at the 50% cutoff** (`outputs/plots/champion_challenger_swap_sets.png`,
+  `outputs/tables/champion_challenger_swap_sets.csv`): 4,211 applicants swapped each direction
+  (9.1% of the book). Bad rate in "swapped_in" (challenger newly approves) = 3.09%, bad rate in
+  "swapped_out" (challenger newly declines) = 6.58% — more than double. This is the textbook-good
+  swap-set signature: the challenger isn't just randomly reshuffling decisions, it's correctly
+  identifying which of the champion's borderline calls to flip in each direction.
+- **Illustrative business impact**: ~147 fewer bad loans in the approved book at the matched-50%
+  cutoff; at an assumed 45% LGD (stated explicitly as an illustrative assumption, not derived
+  from data) and the approved book's actual mean `AMT_CREDIT` (681,609), that's roughly
+  ~45.1M currency units of estimated exposure-at-default avoided. Flagged clearly in the
+  write-up that real portfolio $ impact needs actual LGD/exposure data the dataset doesn't
+  provide.
+
+**Next:** Stage 8 — business recommendation memo (risk-committee-style write-up pulling together
+performance, recommended cutoff, portfolio impact, limitations, and monitoring plan from all
+prior stages).
